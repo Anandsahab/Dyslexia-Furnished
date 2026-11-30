@@ -1,0 +1,595 @@
+/* src/pages/Auth.module.css
+   ReadX Authentication Styling — CSS Modules
+   Faithful recreation of css/auth.css (Graphite + Olive + Cream palette)
+*/
+
+.authMain {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--navbar-height) + 0.4rem) var(--container-gutter) 1.5rem;
+  min-height: calc(100vh - var(--navbar-height));
+}
+
+.authContainer {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.authCard {
+  background: var(--surface-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.authHeader {
+  margin-bottom: 0.75rem;
+  text-align: left;
+}
+
+.authLogoBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.authLogoLink {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity var(--transition-fast);
+}
+
+.authLogoLink::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 3px;
+  transform: translateY(-1px);
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+.authLogoLink:hover {
+  opacity: 0.85;
+}
+
+.authEyebrow {
+  display: block;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.15rem;
+}
+
+.authTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin: 0 0 0.2rem;
+  letter-spacing: -0.01em;
+}
+
+.authTitleRow {
+  margin-bottom: 0.75rem;
+}
+
+.authDesc {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* Alert / Notification box */
+.authAlert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  margin-bottom: 0.75rem;
+  animation: alertIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.authAlertError {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  color: #E8A598;
+}
+
+.authAlertSuccess {
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+  color: #C5C799;
+}
+
+.authAlertIcon {
+  flex-shrink: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.authAlertError .authAlertIcon {
+  color: var(--danger);
+}
+
+.authAlertSuccess .authAlertIcon {
+  color: var(--sage);
+}
+
+.authAlertMsg {
+  flex: 1;
+}
+
+.authAlertShake {
+  animation: alertShake 400ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes alertIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes alertShake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-3px, 0, 0); }
+  40%, 60% { transform: translate3d(3px, 0, 0); }
+}
+
+/* Form Styles */
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.formGroup label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.formInput {
+  width: 100%;
+  height: 38px;
+  padding: 0 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.formInput::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.formInput:hover {
+  border-color: var(--border-strong);
+}
+
+.formInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--bg-tertiary);
+}
+
+/* Password wrapper with eye toggle */
+.inputPasswordWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputPasswordWrap .formInput {
+  padding-right: 2.5rem;
+}
+
+.passwordToggleBtn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.passwordToggleBtn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.passwordToggleBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.passwordToggleBtn svg {
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+/* Error States */
+.formGroup.hasError .formInput {
+  border-color: var(--danger);
+  background: rgba(194, 101, 79, 0.04);
+}
+
+.formGroup.hasError .formInput:focus {
+  box-shadow: 0 0 0 3px var(--danger-soft);
+}
+
+.inputErrorMsg {
+  display: none;
+  font-size: 0.75rem;
+  color: #E8A598;
+  margin-top: 0.25rem;
+  line-height: 1.35;
+}
+
+.formGroup.hasError .inputErrorMsg {
+  display: block;
+  animation: alertIn 200ms ease forwards;
+}
+
+/* Checkbox & Options Row */
+.authOptionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--fs-small);
+  margin-top: -0.1rem;
+}
+
+.authCheckboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+}
+
+.authCheckboxLabel input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--bg-primary);
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.authCheckboxLabel input[type="checkbox"]:hover {
+  border-color: var(--accent);
+}
+
+.authCheckboxLabel input[type="checkbox"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.authCheckboxLabel input[type="checkbox"]::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  transform: scale(0);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: var(--text-primary);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.authCheckboxLabel input[type="checkbox"]:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.authCheckboxLabel input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+.authCheckboxLabel.hasError {
+  color: #E8A598;
+}
+
+.authCheckboxLabel.hasError input[type="checkbox"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px var(--danger-soft);
+}
+
+/* Links */
+.authLink,
+.authTextLink {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition-fast), text-decoration var(--transition-fast);
+}
+
+.authLink:hover,
+.authTextLink:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Submit Button */
+.authSubmitBtn {
+  width: 100%;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: var(--text-primary);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.2rem;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.authSubmitBtn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.authSubmitBtn:active {
+  transform: translateY(0);
+}
+
+.authSubmitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btnArrow {
+  transition: transform var(--transition-fast);
+}
+
+.authSubmitBtn:hover .btnArrow {
+  transform: translateX(3px);
+}
+
+/* Footer Switch */
+.authFooter {
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+/* Demo account hint box */
+.authDemoHint {
+  margin-top: 0.65rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--surface-secondary);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.authDemoHintTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  color: var(--sage);
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.6875rem;
+}
+
+.authDemoCode {
+  font-family: var(--font-mono);
+  background: var(--code-bg);
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  user-select: all;
+}
+
+.authDemoFillBtn {
+  background: transparent;
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.authDemoFillBtn:hover {
+  background: var(--accent);
+  color: var(--text-primary);
+}
+
+/* Human Verification / CAPTCHA Challenge */
+.captchaBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.85rem;
+  margin-bottom: 0.75rem;
+  gap: 0.75rem;
+}
+
+.captchaChallengeDisplay {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.captchaBadge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--sage);
+  letter-spacing: 0.05em;
+}
+
+.captchaChallengeText {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.15em;
+  background: var(--surface-primary);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  user-select: none;
+}
+
+.captchaRefreshBtn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all var(--transition-fast);
+}
+
+.captchaRefreshBtn:hover {
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+/* OTP input field styling */
+.otpInputField {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  letter-spacing: 0.35em;
+  font-weight: 700;
+  padding: 0 0.5rem;
+}
+
+/* Multi-step wizard containers */
+.authStep {
+  animation: alertIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Responsive adjustments */
+@media (max-width: 580px) {
+  .authMain {
+    padding: calc(var(--navbar-height) + 1.25rem) 1rem 3rem;
+  }
+
+  .authCard {
+    padding: 1.25rem 1rem;
+  }
+
+  .authOptionsRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
