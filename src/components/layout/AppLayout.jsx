@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar.jsx';
 import { Footer } from './Footer.jsx';
+import { ReadingRuler } from '../common/ReadingRuler.jsx';
 import styles from './AppLayout.module.css';
 
 export function AppLayout() {
@@ -41,6 +42,9 @@ export function AppLayout() {
       </main>
 
       <Footer />
+
+      {/* Single Global Reading Ruler Overlay */}
+      <ReadingRuler />
     </div>
   );
 }

@@ -36,14 +36,31 @@ export async function apiRequest(endpoint, options = {}) {
     ...(options.headers || {})
   };
 
+  const timeoutMs = typeof options.timeoutMs === 'number' && options.timeoutMs > 0
+    ? options.timeoutMs
+    : 25000;
+  const controller = !options.signal && typeof AbortController !== 'undefined'
+    ? new AbortController()
+    : null;
+  const timeoutId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
   let response;
   try {
-    response = await fetch(url, {
+    const fetchOptions = {
       ...options,
-      headers
-    });
+      headers,
+      signal: options.signal || (controller ? controller.signal : undefined)
+    };
+    delete fetchOptions.timeoutMs;
+    response = await fetch(url, fetchOptions);
   } catch (netErr) {
+    if (timeoutId) clearTimeout(timeoutId);
+    if (netErr && (netErr.name === 'AbortError' || (controller && controller.signal.aborted))) {
+      throw new Error(`Request timed out after ${Math.round(timeoutMs / 1000)}s while contacting ${url}.`);
+    }
     throw new Error(`Network error: Unable to reach ${url} (${netErr.message})`);
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
   }
 
   const contentType = response.headers.get('content-type') || '';
@@ -66,7 +83,14 @@ export async function apiRequest(endpoint, options = {}) {
   if (!response.ok) {
     let errorMsg = (data && (data.error || data.message))
       ? (typeof data.error === 'string' ? data.error : (data.error?.message || data.message))
-      : (rawText ? rawText.slice(0, 250) : `Server error: HTTP ${response.status}`);
+      : '';
+    if (!errorMsg) {
+      if (response.status === 502 && !rawText.trim()) {
+        errorMsg = 'Backend API proxy error (HTTP 502): The /api backend server could not be reached.';
+      } else {
+        errorMsg = rawText ? rawText.slice(0, 250) : `Server error: HTTP ${response.status}`;
+      }
+    }
     throw new Error(errorMsg);
   }
 

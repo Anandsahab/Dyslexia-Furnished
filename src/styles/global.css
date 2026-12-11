@@ -53,6 +53,15 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  transition:
+    background-color 300ms var(--ease),
+    color 300ms var(--ease);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
 }
 
 #root {
@@ -300,11 +309,205 @@ img, svg {
   100% { transform: scaleX(1.4); opacity: 1; }
 }
 
+/* ============================================================
+   ACCESSIBILITY THEMES (Dark, Cream, Light)
+   ============================================================ */
+body[data-theme="cream"],
+body[data-theme="warm"] {
+  --bg-primary: #F5F1E6;
+  --bg-secondary: #ECE7D8;
+  --bg-tertiary: #E4DECC;
+  --surface-primary: #FDFAF3;
+  --surface-secondary: #F8F4E9;
+  --surface-hover: #F0EBDD;
+  --surface-raised: #FFFFFF;
+  --text-primary: #26261F;
+  --text-secondary: #5F5B52;
+  --text-muted: #8A8578;
+  --border-color: #DCD6C6;
+  --border-subtle: #E6E0D1;
+  --border-strong: #CEC7B4;
+  --accent: #7A8650;
+  --accent-hover: #6B7644;
+  --accent-soft: rgba(122, 134, 80, 0.14);
+  --accent-soft-strong: rgba(122, 134, 80, 0.26);
+  --accent-border: rgba(122, 134, 80, 0.45);
+  --accent-glow: rgba(122, 134, 80, 0.16);
+  --copper: #A27846;
+  --copper-soft: rgba(162, 120, 70, 0.14);
+  --copper-border: rgba(162, 120, 70, 0.4);
+  --code-bg: #ECE6D5;
+  --shadow-xs: 0 1px 2px rgba(38, 38, 31, 0.06);
+  --shadow-sm: 0 1px 3px rgba(38, 38, 31, 0.08), 0 4px 12px rgba(38, 38, 31, 0.06);
+  --shadow-md: 0 2px 6px rgba(38, 38, 31, 0.08), 0 12px 28px rgba(38, 38, 31, 0.12);
+  --shadow-lg: 0 6px 16px rgba(38, 38, 31, 0.1), 0 24px 48px rgba(38, 38, 31, 0.16);
+}
+
+body[data-theme="dark"] {
+  --bg-primary: #141612;
+  --bg-secondary: #1C1F18;
+  --bg-tertiary: #23271F;
+  --surface-primary: #1E211B;
+  --surface-secondary: #262A22;
+  --surface-hover: #2F342B;
+  --surface-raised: #282C23;
+  --text-primary: #F1EFE7;
+  --text-secondary: #AAA99D;
+  --text-muted: #77796F;
+  --border-color: #34372D;
+  --border-subtle: #292C23;
+  --border-strong: #424639;
+  --accent: #8A9560;
+  --accent-hover: #9CA86E;
+  --accent-soft: rgba(138, 149, 96, 0.15);
+  --accent-soft-strong: rgba(138, 149, 96, 0.25);
+  --accent-border: rgba(138, 149, 96, 0.4);
+  --accent-glow: rgba(138, 149, 96, 0.18);
+  --copper: #B08A5A;
+  --copper-soft: rgba(176, 138, 90, 0.14);
+  --copper-border: rgba(176, 138, 90, 0.4);
+  --code-bg: #10120E;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 3px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 28px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.35), 0 28px 64px rgba(0, 0, 0, 0.5);
+}
+
+body[data-theme="light"] {
+  --bg-primary: #FAFAF8;
+  --bg-secondary: #F2F0E8;
+  --bg-tertiary: #EBE8DE;
+  --surface-primary: #F5F3EC;
+  --surface-secondary: #EDEAE0;
+  --surface-hover: #E4E0D4;
+  --surface-raised: #FFFFFF;
+  --text-primary: #1A1C18;
+  --text-secondary: #565A50;
+  --text-muted: #7E8377;
+  --border-color: #DDD9CC;
+  --border-subtle: #E8E5D9;
+  --border-strong: #CCC7B6;
+  --accent: #7A8550;
+  --accent-hover: #6A7542;
+  --accent-soft: rgba(122, 133, 80, 0.12);
+  --accent-soft-strong: rgba(122, 133, 80, 0.24);
+  --accent-border: rgba(122, 133, 80, 0.4);
+  --accent-glow: rgba(122, 133, 80, 0.14);
+  --copper: #9E7444;
+  --copper-soft: rgba(158, 116, 68, 0.12);
+  --copper-border: rgba(158, 116, 68, 0.35);
+  --code-bg: #EAE6DC;
+  --shadow-xs: 0 1px 2px rgba(26, 28, 24, 0.06);
+  --shadow-sm: 0 1px 3px rgba(26, 28, 24, 0.08), 0 4px 12px rgba(26, 28, 24, 0.05);
+  --shadow-md: 0 2px 6px rgba(26, 28, 24, 0.08), 0 12px 28px rgba(26, 28, 24, 0.1);
+  --shadow-lg: 0 6px 16px rgba(26, 28, 24, 0.1), 0 24px 48px rgba(26, 28, 24, 0.14);
+}
+
 /* ---- Dyslexia Comfort Mode Scoped Container Classes ---- */
-body.readx-dyslexia-active .readx-reading-scope {
+body.readx-dyslexia-active .readx-reading-scope,
+body.readx-dyslexia-active .reading-content,
+body.readx-dyslexia-active .text-readx {
   font-family: var(--readx-font, var(--font-dyslexic));
   font-size: var(--readx-font-size, 18px);
   line-height: var(--readx-line-height, 1.8);
   letter-spacing: var(--readx-letter-spacing, 0.05em);
   word-spacing: var(--readx-word-spacing, 0.12em);
+  max-width: var(--readx-max-width, var(--reading-max, 70ch));
+  transition: max-width 280ms var(--ease);
+}
+
+body.readx-dyslexia-active .readx-reading-scope p,
+body.readx-dyslexia-active .readx-reading-scope li,
+body.readx-dyslexia-active .readx-reading-scope blockquote,
+body.readx-dyslexia-active .readx-reading-scope td,
+body.readx-dyslexia-active .readx-reading-scope th,
+body.readx-dyslexia-active .reading-content p,
+body.readx-dyslexia-active .reading-content li,
+body.readx-dyslexia-active .reading-content blockquote {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  max-width: var(--readx-max-width, var(--reading-max, 70ch));
+}
+
+/* Preserve UI chrome typography while ReadX Mode is active */
+body.readx-dyslexia-active nav,
+body.readx-dyslexia-active nav a,
+body.readx-dyslexia-active nav button,
+body.readx-dyslexia-active .btn {
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+/* ---- Sentence Focus Styling ---- */
+.readx-reading-scope .sentence,
+.reading-content .sentence {
+  display: inline;
+  border-radius: 3px;
+  cursor: pointer;
+  padding: 0 2px;
+  transition:
+    background-color 220ms var(--ease),
+    opacity 220ms var(--ease),
+    color 220ms var(--ease),
+    box-shadow 220ms var(--ease);
+}
+
+body.readx-dyslexia-active[data-focus="on"] .readx-reading-scope .sentence,
+body.dyslexia-mode[data-focus="on"].sentence-focus-active .reading-content .sentence {
+  opacity: 0.35;
+}
+
+body.readx-dyslexia-active[data-focus="on"] .readx-reading-scope .sentence.focused,
+body.readx-dyslexia-active[data-focus="on"] .readx-reading-scope .sentence:focus-visible,
+body.dyslexia-mode[data-focus="on"].sentence-focus-active .reading-content .sentence.focused {
+  opacity: 1;
+  color: var(--text-primary);
+  background: var(--accent-soft-strong);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* ---- Global Reading Ruler Overlay ---- */
+.reading-ruler {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  user-select: none;
+  z-index: 900;
+}
+
+.ruler-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2.5rem;
+  transform: translateY(-50%);
+  background: var(--accent-soft);
+  border-top: 1.5px solid var(--accent-border);
+  border-bottom: 1.5px solid var(--accent-border);
+  box-shadow: 0 0 18px var(--accent-glow);
+  pointer-events: none;
+  user-select: none;
+  transition: top 45ms linear;
+}
+
+body[data-theme="cream"] .ruler-band,
+body[data-theme="warm"] .ruler-band,
+body[data-theme="light"] .ruler-band {
+  background: rgba(122, 134, 80, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .readx-reading-scope,
+  .ruler-band,
+  .readx-reading-scope .sentence,
+  .reading-content .sentence {
+    transition-duration: 0.01ms !important;
+  }
 }

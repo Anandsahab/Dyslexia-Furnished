@@ -9,9 +9,11 @@ export const geminiService = {
    * Core request dispatcher to /api/gemini
    */
   async request(payload) {
+    const { timeoutMs, ...bodyPayload } = payload || {};
     const data = await apiRequest('/gemini', {
       method: 'POST',
-      body: JSON.stringify(payload)
+      body: JSON.stringify(bodyPayload),
+      ...(typeof timeoutMs === 'number' ? { timeoutMs } : {})
     });
 
     if (!data) {

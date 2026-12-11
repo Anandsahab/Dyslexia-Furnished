@@ -1,0 +1,562 @@
+/* src/components/reader/ReaderComponents.module.css */
+
+/* ---- Selection Toolbar ---- */
+.selectionToolbar {
+  position: fixed;
+  z-index: 2400;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+}
+
+.selBtn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.selBtn:hover,
+.selBtn:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.selBtnActive {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+/* ---- Visual Learning View ---- */
+.visualWrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-2);
+}
+
+.visualHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  margin-bottom: var(--space-5);
+}
+
+.visualBadge {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  margin-bottom: 0.5rem;
+}
+
+.visualTitle {
+  margin: 0 0 0.4rem;
+  font-size: var(--fs-h2);
+  color: var(--text-primary);
+}
+
+.visualSummary {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 72ch;
+}
+
+.visualActions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.conceptGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.conceptCard {
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.conceptHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.conceptTerm {
+  margin: 0;
+  font-size: var(--fs-h4);
+  color: var(--text-primary);
+}
+
+.conceptIndex {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.conceptDef {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.conceptExplain {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-primary);
+  border-left: 3px solid var(--accent);
+  font-size: var(--fs-small);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.conceptTakeaway {
+  font-size: var(--fs-caption);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.conceptQuote {
+  margin: 0;
+  font-size: var(--fs-caption);
+  font-style: italic;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.5rem;
+}
+
+.statusCard {
+  max-width: 580px;
+  margin: var(--space-8) auto;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ---- Layout C Reader Modal ---- */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.75rem var(--space-5);
+  border-bottom: 1px solid var(--border-color);
+  background: var(--surface-primary);
+  flex-wrap: wrap;
+}
+
+.modalTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.extBadge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  flex-shrink: 0;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modeTabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.modeTab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.modeTab:hover,
+.modeTab:focus-visible {
+  color: var(--text-primary);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.modeTabActive {
+  background: var(--accent);
+  color: #161813;
+}
+
+.headerControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.pillGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background: var(--surface-secondary);
+  font-size: 0.8rem;
+}
+
+.iconCircleBtn {
+  border: 1px solid var(--border-color);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.38rem 0.72rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.iconCircleBtn:hover,
+.iconCircleBtn:focus-visible {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.iconCircleBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.modalBody {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-6) var(--space-5) 6.5rem;
+}
+
+.readingCanvas {
+  width: 100%;
+  max-width: var(--modal-reading-width, 72ch);
+  margin: 0 auto;
+  font-family: var(--readx-font-family, inherit);
+  font-size: var(--readx-font-size, 18px);
+  line-height: var(--readx-line-height, 1.85);
+  letter-spacing: var(--readx-letter-spacing, 0.03em);
+  word-spacing: var(--readx-word-spacing, 0.08em);
+  color: var(--text-primary);
+}
+
+.standardView {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.pdfFrame {
+  width: 100%;
+  height: min(74vh, 820px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+}
+
+.pageBlock {
+  margin-bottom: var(--space-6);
+}
+
+.pageDivider {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 0.65rem;
+  margin: var(--space-5) 0 var(--space-3);
+}
+
+.docBlock {
+  margin-bottom: 1.25rem;
+}
+
+.codeBlock {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-4) 0;
+  font-size: 0.9em;
+}
+
+.dataTable th,
+.dataTable td {
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+}
+
+.dataTable th {
+  background: var(--surface-secondary);
+  font-weight: 700;
+}
+
+.sentenceSpan {
+  border-radius: 4px;
+  transition: background-color 140ms ease, opacity 140ms ease;
+  cursor: pointer;
+}
+
+.sentenceDimmed {
+  opacity: 0.42;
+}
+
+.sentenceFocused {
+  background: rgba(182, 198, 128, 0.28);
+  opacity: 1 !important;
+  padding: 0.06em 0.15em;
+}
+
+.sentenceSpeaking {
+  background: rgba(182, 198, 128, 0.4);
+  outline: 2px solid var(--accent-border);
+  opacity: 1 !important;
+}
+
+/* Modal-scoped reading ruler and focus line overlays */
+.modalRuler {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background: rgba(182, 198, 128, 0.18);
+  border-top: 2px solid rgba(182, 198, 128, 0.65);
+  border-bottom: 2px solid rgba(182, 198, 128, 0.65);
+  pointer-events: none;
+  z-index: 30;
+}
+
+.modalFocusLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: rgba(182, 198, 128, 0.14);
+  border-bottom: 2px solid var(--accent);
+  pointer-events: none;
+  z-index: 31;
+}
+
+/* Floating bottom control bar */
+.floatingBarWrap {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2100;
+  max-width: calc(100vw - 1.5rem);
+}
+
+.floatingBar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.barPopover {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 240px;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  z-index: 2150;
+}
+
+.popoverRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.optionBtn {
+  width: 100%;
+  text-align: left;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.optionBtnActive {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Focus Line Studio Card */
+.focusCardBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.focusCard {
+  width: min(760px, 100%);
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.focusCardText {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  word-spacing: 0.1em;
+}
+
+@media (max-width: 768px) {
+  .modalHeader {
+    padding: 0.65rem var(--space-3);
+  }
+  .modalBody {
+    padding: var(--space-4) var(--space-3) 7.5rem;
+  }
+  .floatingBar {
+    border-radius: var(--radius-lg);
+    padding: 0.5rem;
+  }
+}
