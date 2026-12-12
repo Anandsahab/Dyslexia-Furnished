@@ -2,6 +2,7 @@
 // React Context for user authentication, maintaining 100% interoperability with js/auth.js
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { authService } from '../services/authService.js';
 
 const AuthContext = createContext(null);
 
@@ -64,6 +65,9 @@ export function AuthProvider({ children }) {
 
   const logout = () => {
     try {
+      authService.logout({ redirectUrl: null });
+    } catch (e) {}
+    try {
       localStorage.removeItem(STORAGE_KEYS.session);
       localStorage.removeItem(STORAGE_KEYS.currentUser);
       localStorage.removeItem(STORAGE_KEYS.activeUser);
@@ -72,6 +76,40 @@ export function AuthProvider({ children }) {
       }
     } catch (e) {}
     setCurrentUser(null);
+  };
+
+  const updateProfile = ({ name, email, bio }) => {
+    const cleanName = typeof name === 'string' ? name.trim() : undefined;
+    const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : undefined;
+    const cleanBio = bio !== undefined ? String(bio).trim() : undefined;
+
+    if (!currentUser) return null;
+
+    if (!currentUser.isGuest && currentUser.id !== 'usr_guest') {
+      const updated = authService.updateCurrentUserProfile({
+        name: cleanName,
+        email: cleanEmail,
+        bio: cleanBio
+      });
+      if (updated) {
+        setCurrentUser(updated);
+        return updated;
+      }
+    }
+
+    const updated = {
+      ...currentUser,
+      ...(cleanName ? { name: cleanName } : {}),
+      ...(cleanEmail ? { email: cleanEmail } : {}),
+      ...(cleanBio !== undefined ? { bio: cleanBio } : {})
+    };
+    try {
+      localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(updated));
+      localStorage.setItem(STORAGE_KEYS.currentUser, JSON.stringify(updated));
+      localStorage.setItem(STORAGE_KEYS.activeUser, JSON.stringify(updated));
+    } catch (e) {}
+    setCurrentUser(updated);
+    return updated;
   };
 
   const getAvatarInitial = () => {
@@ -89,6 +127,7 @@ export function AuthProvider({ children }) {
         login,
         loginAsGuest,
         logout,
+        updateProfile,
         getAvatarInitial
       }}
     >

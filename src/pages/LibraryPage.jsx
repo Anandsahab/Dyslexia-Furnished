@@ -54,7 +54,9 @@ export function LibraryPage() {
       }
 
       storageService.markTopicVisited(activeTopic.id, userId);
-      storageService.setReadingProgress(activeTopic.id, 100, userId);
+      // Mark opened workspace as started (15%) without prematurely marking 100% Completed;
+      // storageService.setReadingProgress preserves higher existing completion monotonically.
+      storageService.setReadingProgress(activeTopic.id, 15, userId);
       storageService.startReadingSession(activeTopic.id, activeTopic.title, 400, 'topic', userId);
       activeSessionTopicRef.current = activeTopic.id;
       refreshProgressMap();

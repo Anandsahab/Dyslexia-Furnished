@@ -295,7 +295,7 @@ export function ReaderPage() {
         if (nextPct > prev) {
           storageService.setReadingProgress(progressKey, nextPct, userId);
           if (nextPct >= 90) {
-            storageService.markArticleRead(progressKey, userId);
+            storageService.markArticleRead(progressKey, readMinutes, userId);
           }
         }
         return nextPct;
@@ -359,7 +359,7 @@ export function ReaderPage() {
     if (!progressKey) return;
     setReadingProgress(100);
     storageService.setReadingProgress(progressKey, 100, userId);
-    storageService.markArticleRead(progressKey, userId);
+    storageService.markArticleRead(progressKey, readMinutes, userId);
   }
 
   function handleDocSwitch(nextId) {

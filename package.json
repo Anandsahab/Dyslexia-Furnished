@@ -4,8 +4,9 @@
   "private": true,
   "description": "ReadX - Assistive Reading Platform",
   "scripts": {
-    "dev": "node dev-server.js",
+    "dev": "vite",
     "dev:vite": "vite",
+    "dev:legacy": "node dev-server.js",
     "build": "vite build",
     "preview": "vite preview",
     "start": "node dev-server.js",

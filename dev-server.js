@@ -217,18 +217,44 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // 2. Serve static files
+  // 2. Serve built React SPA for '/', extensionless React routes, and dist assets,
+  // while preserving explicit legacy *.html routes (e.g. /index.html, /upload.html) and /api/*
+  const safePath = path.normalize(decodeURIComponent(pathname)).replace(/^(\.\.[\/\\])+/, '');
+  const distIndexPath = path.join(__dirname, 'dist', 'index.html');
+  const hasBuiltReact = fs.existsSync(distIndexPath);
+
   if (pathname === '/' || pathname === '') {
+    if (hasBuiltReact) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      fs.createReadStream(distIndexPath).pipe(res);
+      return;
+    }
     pathname = '/index.html';
   }
 
-  // Prevent directory traversal
-  const safePath = path.normalize(decodeURIComponent(pathname)).replace(/^(\.\.[\/\\])+/, '');
-  const filePath = path.join(__dirname, safePath);
+  // Prefer dist/ assets when built React bundle exists (e.g. /assets/*, /js/*.min.js)
+  const distCandidate = path.join(__dirname, 'dist', safePath);
+  if (hasBuiltReact && safePath && !pathname.endsWith('.html') && fs.existsSync(distCandidate) && fs.statSync(distCandidate).isFile()) {
+    const ext = path.extname(distCandidate).toLowerCase();
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    res.writeHead(200, { 'Content-Type': contentType });
+    fs.createReadStream(distCandidate).pipe(res);
+    return;
+  }
+
+  const normalizedSafePath = pathname === '/index.html' ? 'index.html' : safePath;
+  const filePath = path.join(__dirname, normalizedSafePath);
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
-      // Check if .html can be appended (cleanUrls)
+      // Serve built React SPA index.html for extensionless client routes (/library, /practice, /profile, etc.)
+      if (hasBuiltReact && !path.extname(pathname)) {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        fs.createReadStream(distIndexPath).pipe(res);
+        return;
+      }
+
+      // Legacy cleanUrl fallback when React build does not exist or explicit route expects .html
       const htmlPath = filePath + '.html';
       if (fs.existsSync(htmlPath)) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
